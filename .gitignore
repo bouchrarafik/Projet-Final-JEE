@@ -1,0 +1,20 @@
+# Backend
+backend/target/
+backend/*.class
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# IDE
+.idea/
+*.iml
+*.class
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Ancien dossier frontend
+Projet-Final-JEE--Frontend-main/node_modules/

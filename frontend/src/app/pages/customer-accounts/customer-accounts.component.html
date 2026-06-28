@@ -1,0 +1,113 @@
+<div class="container-fluid p-4">
+  <div class="d-flex align-items-center mb-4 gap-3">
+    <button class="btn btn-outline-secondary" routerLink="/customers">
+      <i class="bi bi-arrow-left"></i>
+    </button>
+    <div *ngIf="customer">
+      <h3 class="fw-bold text-primary mb-0">
+        <i class="bi bi-wallet2 me-2"></i>Comptes de {{ customer.name }}
+      </h3>
+      <small class="text-muted">{{ customer.email }}</small>
+    </div>
+  </div>
+
+  <div *ngIf="authService.isAdmin()" class="mb-3">
+    <button class="btn btn-success" (click)="showCreateForm = !showCreateForm">
+      <i class="bi bi-plus-lg me-2"></i>Nouveau Compte
+    </button>
+  </div>
+
+  <!-- Create Account Form -->
+  <div *ngIf="showCreateForm" class="card border-0 shadow-sm mb-4">
+    <div class="card-header fw-bold bg-white">Créer un nouveau compte</div>
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label">Type de compte</label>
+        <select [(ngModel)]="accountType" class="form-select">
+          <option value="current">Compte Courant</option>
+          <option value="saving">Compte Épargne</option>
+        </select>
+      </div>
+      <form [formGroup]="createForm" (ngSubmit)="createAccount()">
+        <div class="mb-3">
+          <label class="form-label">Solde initial (MAD)</label>
+          <input type="number" formControlName="initialBalance" class="form-control">
+        </div>
+        <div *ngIf="accountType === 'current'" class="mb-3">
+          <label class="form-label">Découvert autorisé (MAD)</label>
+          <input type="number" formControlName="overDraft" class="form-control">
+        </div>
+        <div *ngIf="accountType === 'saving'" class="mb-3">
+          <label class="form-label">Taux d'intérêt (%)</label>
+          <input type="number" step="0.1" formControlName="interestRate" class="form-control">
+        </div>
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-success" [disabled]="createLoading">
+            <span *ngIf="createLoading" class="spinner-border spinner-border-sm me-1"></span>
+            Créer
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="showCreateForm = false">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary"></div>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <div class="row g-4">
+    <div class="col-md-6 col-xl-4" *ngFor="let account of accounts">
+      <div class="card border-0 shadow-sm h-100 account-card">
+        <div class="card-header py-3"
+             [style.background]="account.type === 'CurrentAccount' ? 'linear-gradient(135deg,#1e3c72,#2a5298)' : 'linear-gradient(135deg,#155724,#28a745)'"
+             style="color:white;">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-white text-dark mb-1">
+                {{ account.type === 'CurrentAccount' ? 'Compte Courant' : 'Compte Épargne' }}
+              </span>
+              <p class="mb-0 small opacity-75">{{ account.id }}</p>
+            </div>
+            <i class="bi fs-2" [class.bi-credit-card]="account.type === 'CurrentAccount'"
+               [class.bi-piggy-bank]="account.type !== 'CurrentAccount'"></i>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted small">Solde</span>
+            <span class="fw-bold fs-5">{{ formatCurrency(account.balance) }}</span>
+          </div>
+          <div *ngIf="account.overDraft" class="d-flex justify-content-between mb-2">
+            <span class="text-muted small">Découvert</span>
+            <span>{{ formatCurrency(account.overDraft) }}</span>
+          </div>
+          <div *ngIf="account.interestRate" class="d-flex justify-content-between mb-2">
+            <span class="text-muted small">Taux intérêt</span>
+            <span>{{ account.interestRate }}%</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span class="text-muted small">Statut</span>
+            <span class="badge" [class.bg-success]="account.status === 'CREATED'" [class.bg-warning]="account.status !== 'CREATED'">
+              {{ account.status }}
+            </span>
+          </div>
+        </div>
+        <div class="card-footer bg-white border-top">
+          <button (click)="viewAccount(account.id)" class="btn btn-outline-primary w-100">
+            <i class="bi bi-eye me-2"></i>Voir les opérations
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="accounts.length === 0 && !loading" class="col-12">
+      <div class="text-center py-5 text-muted">
+        <i class="bi bi-wallet-fill fs-1 d-block mb-2"></i>
+        Aucun compte pour ce client
+      </div>
+    </div>
+  </div>
+</div>

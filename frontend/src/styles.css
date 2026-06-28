@@ -1,0 +1,9 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; color: #333; }
+.card { border-radius: 12px; }
+.btn { border-radius: 8px; }
+.form-control { border-radius: 8px; }
+.table > :not(caption) > * > * { padding: 0.85rem 0.75rem; }

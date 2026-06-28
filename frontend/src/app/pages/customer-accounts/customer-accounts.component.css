@@ -1,0 +1,2 @@
+.account-card { transition: transform 0.2s; }
+.account-card:hover { transform: translateY(-4px); }

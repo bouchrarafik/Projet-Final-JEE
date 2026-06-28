@@ -1,0 +1,49 @@
+<div class="login-page d-flex align-items-center justify-content-center min-vh-100"
+     style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+  <div class="card shadow-lg" style="width: 420px; border-radius: 16px; overflow: hidden;">
+    <div class="card-header text-center py-4"
+         style="background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; border: none;">
+      <i class="bi bi-bank2 fs-1"></i>
+      <h3 class="mt-2 mb-0 fw-bold">Digital Banking</h3>
+      <p class="mb-0 opacity-75 small">ENSET Mohammedia</p>
+    </div>
+    <div class="card-body p-4">
+      <h5 class="text-center mb-4 text-muted">Connexion à votre espace</h5>
+      <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>{{ errorMessage }}
+      </div>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-person me-1"></i>Nom d'utilisateur
+          </label>
+          <input type="text" formControlName="username" class="form-control form-control-lg"
+                 placeholder="admin ou user1"
+                 [class.is-invalid]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+          <div class="invalid-feedback">Nom d'utilisateur requis</div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-lock me-1"></i>Mot de passe
+          </label>
+          <input type="password" formControlName="password" class="form-control form-control-lg"
+                 placeholder="••••••••"
+                 [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          <div class="invalid-feedback">Mot de passe requis</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold"
+                [disabled]="loginForm.invalid || loading"
+                style="background: linear-gradient(135deg, #1e3c72, #2a5298); border: none;">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          <i *ngIf="!loading" class="bi bi-box-arrow-in-right me-2"></i>
+          {{ loading ? 'Connexion...' : 'Se Connecter' }}
+        </button>
+      </form>
+      <div class="mt-4 p-3 bg-light rounded text-muted small">
+        <strong>Comptes de démonstration :</strong><br>
+        Admin: <code>admin / 1234</code><br>
+        Utilisateur: <code>user1 / 1234</code>
+      </div>
+    </div>
+  </div>
+</div>

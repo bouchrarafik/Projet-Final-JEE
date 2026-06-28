@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+dist/
+
+# Angular
+.angular/cache
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Environment (ne jamais committer les secrets)
+src/environments/environment.prod.ts

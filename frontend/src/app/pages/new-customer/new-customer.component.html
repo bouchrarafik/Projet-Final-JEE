@@ -1,0 +1,43 @@
+<div class="container py-4" style="max-width: 600px;">
+  <div class="d-flex align-items-center mb-4">
+    <button class="btn btn-outline-secondary me-3" routerLink="/customers">
+      <i class="bi bi-arrow-left"></i>
+    </button>
+    <h3 class="fw-bold text-primary mb-0"><i class="bi bi-person-plus me-2"></i>Nouveau Client</h3>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+      <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+      <form [formGroup]="customerForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Nom complet <span class="text-danger">*</span></label>
+          <input type="text" formControlName="name" class="form-control form-control-lg"
+                 placeholder="Ex: Hassan Youssfi"
+                 [class.is-invalid]="customerForm.get('name')?.invalid && customerForm.get('name')?.touched">
+          <div class="invalid-feedback">
+            Le nom est requis (minimum 3 caractères)
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+          <input type="email" formControlName="email" class="form-control form-control-lg"
+                 placeholder="exemple@email.com"
+                 [class.is-invalid]="customerForm.get('email')?.invalid && customerForm.get('email')?.touched">
+          <div class="invalid-feedback">Veuillez saisir un email valide</div>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary btn-lg flex-grow-1" [disabled]="customerForm.invalid || loading">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+            <i *ngIf="!loading" class="bi bi-check-lg me-2"></i>
+            {{ loading ? 'Enregistrement...' : 'Enregistrer' }}
+          </button>
+          <button type="button" class="btn btn-outline-secondary btn-lg" routerLink="/customers">
+            Annuler
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,79 @@
+<div class="container-fluid p-4" style="max-width: 900px;">
+  <div class="d-flex align-items-center mb-4 gap-3">
+    <div class="bot-avatar">
+      <i class="bi bi-robot fs-3 text-white"></i>
+    </div>
+    <div>
+      <h3 class="fw-bold text-primary mb-0">Assistant Bancaire IA</h3>
+      <small class="text-muted">Chatbot RAG — Digital Banking ENSET</small>
+    </div>
+    <button class="btn btn-outline-secondary btn-sm ms-auto" (click)="clearChat()">
+      <i class="bi bi-arrow-counterclockwise me-1"></i>Réinitialiser
+    </button>
+  </div>
+
+  <div class="card border-0 shadow-sm" style="height: 600px; display: flex; flex-direction: column;">
+    <!-- Suggestions -->
+    <div class="card-header bg-white border-bottom py-3">
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-outline-primary btn-sm" (click)="userInput='Comment faire un virement?'; sendMessage()">
+          <i class="bi bi-send me-1"></i>Virement
+        </button>
+        <button class="btn btn-outline-success btn-sm" (click)="userInput='Comment consulter mon solde?'; sendMessage()">
+          <i class="bi bi-eye me-1"></i>Solde
+        </button>
+        <button class="btn btn-outline-info btn-sm" (click)="userInput='Comment ouvrir un compte?'; sendMessage()">
+          <i class="bi bi-plus-circle me-1"></i>Compte
+        </button>
+        <button class="btn btn-outline-warning btn-sm" (click)="userInput='Quels sont les taux intérêt?'; sendMessage()">
+          <i class="bi bi-percent me-1"></i>Taux
+        </button>
+        <button class="btn btn-outline-secondary btn-sm" (click)="userInput='Comment accéder à mon historique?'; sendMessage()">
+          <i class="bi bi-clock-history me-1"></i>Historique
+        </button>
+      </div>
+    </div>
+
+    <!-- Chat Messages -->
+    <div id="chat-box" class="flex-grow-1 p-4 overflow-auto">
+      <div *ngFor="let msg of messages" class="mb-3"
+           [class.d-flex]="true"
+           [class.justify-content-end]="msg.sender === 'user'"
+           [class.justify-content-start]="msg.sender === 'bot'">
+        <div *ngIf="msg.sender === 'bot'" class="bot-avatar-sm me-2 flex-shrink-0">
+          <i class="bi bi-robot text-white small"></i>
+        </div>
+        <div class="message-bubble"
+             [class.user-bubble]="msg.sender === 'user'"
+             [class.bot-bubble]="msg.sender === 'bot'">
+          <p class="mb-1" style="white-space: pre-line;">{{ msg.text }}</p>
+          <small class="opacity-75">{{ msg.time | date:'HH:mm' }}</small>
+        </div>
+      </div>
+
+      <!-- Typing indicator -->
+      <div *ngIf="isTyping" class="d-flex justify-content-start mb-3">
+        <div class="bot-avatar-sm me-2 flex-shrink-0">
+          <i class="bi bi-robot text-white small"></i>
+        </div>
+        <div class="bot-bubble message-bubble">
+          <div class="typing-indicator">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="card-footer bg-white border-top py-3">
+      <div class="input-group">
+        <input type="text" [(ngModel)]="userInput" (keypress)="onKeyPress($event)"
+               class="form-control form-control-lg border-end-0"
+               placeholder="Tapez votre question bancaire...">
+        <button class="btn btn-primary px-4" (click)="sendMessage()" [disabled]="!userInput.trim()">
+          <i class="bi bi-send-fill"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

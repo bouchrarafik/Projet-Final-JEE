@@ -1,0 +1,3 @@
+.kpi-card { border-left: 4px solid; transition: transform 0.2s; }
+.kpi-card:hover { transform: translateY(-3px); }
+.icon-box { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; }
